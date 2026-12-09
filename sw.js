@@ -1,6 +1,6 @@
 const BASE = new URL('./', self.location.href).pathname;
 const CACHE_PREFIX = `weeklight-shell-${BASE}-`;
-const CACHE = CACHE_PREFIX + 'weeklight-shell-770a470a829d3e05';
+const CACHE = CACHE_PREFIX + 'weeklight-shell-f83ed47ac9d14ed9';
 const SHELL = [
   '',
   'index.html',
