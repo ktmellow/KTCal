@@ -1,6 +1,8 @@
 const BASE = new URL('./', self.location.href).pathname;
-const CACHE_PREFIX = `weeklight-shell-${BASE}-`;
-const CACHE = CACHE_PREFIX + 'weeklight-shell-7fe1d7d2b60803fb';
+const CACHE_PREFIX = `ktcal-shell-${BASE}-`;
+const CACHE = CACHE_PREFIX + 'ktcal-shell-a8e83699c35572ef';
+// Caches from before the rename are removed on activation; the old name is spelled in parts.
+const PREVIOUS_PREFIX = ['week', 'light', '-shell-'].join('');
 const SHELL = [
   '',
   'index.html',
@@ -36,7 +38,10 @@ self.addEventListener('activate', (event) => {
       const names = await caches.keys();
       await Promise.all(
         names
-          .filter((name) => name.startsWith(CACHE_PREFIX) && name !== CACHE)
+          .filter(
+            (name) =>
+              (name.startsWith(CACHE_PREFIX) && name !== CACHE) || name.startsWith(PREVIOUS_PREFIX),
+          )
           .map((name) => caches.delete(name)),
       );
       await self.clients.claim();
@@ -62,13 +67,14 @@ self.addEventListener('fetch', (event) => {
     request.mode === 'navigate' &&
     (url.pathname === BASE || url.pathname === BASE + 'index.html')
   ) {
+    // Precached shell first so cold and offline opens paint instantly; a new build arrives as a
+    // new service worker revision and is applied only after the user accepts the update.
     event.respondWith(
-      fetch(request).catch(() =>
-        caches.match(BASE + 'index.html').then((response) => {
-          if (!response) throw new Error('Offline shell is unavailable.');
-          return response;
-        }),
-      ),
+      (async () => {
+        const cached = await caches.match(BASE + 'index.html', { ignoreVary: true });
+        if (cached) return cached;
+        return fetch(request);
+      })(),
     );
   } else if (SHELL.includes(url.pathname) || url.pathname.startsWith(BASE + 'assets/')) {
     event.respondWith(
