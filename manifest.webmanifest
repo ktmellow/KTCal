@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Weeklight Weekly Planner",
-  "short_name": "Weeklight",
+  "name": "KTCal Weekly Planner",
+  "short_name": "KTCal",
   "description": "A little space for your week. Offline planning with Google Calendar sync.",
   "start_url": "./",
   "scope": "./",
