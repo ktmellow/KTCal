@@ -1,6 +1,6 @@
 const BASE = new URL('./', self.location.href).pathname;
 const CACHE_PREFIX = `ktcal-shell-${BASE}-`;
-const CACHE = CACHE_PREFIX + 'ktcal-shell-a8e83699c35572ef';
+const CACHE = CACHE_PREFIX + 'ktcal-shell-c2c96b272388d186';
 // Caches from before the rename are removed on activation; the old name is spelled in parts.
 const PREVIOUS_PREFIX = ['week', 'light', '-shell-'].join('');
 const SHELL = [
